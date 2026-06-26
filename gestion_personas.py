@@ -89,20 +89,36 @@ def precargar_datos():
     personas.append(persona2)
     personas.append(persona3)
 
-def buscar_persona_por_id(id_persona):
-    i = 0
-    while i < len(personas):
-        id_recuperado = personas[i]["id"]
+def buscar_persona_por_edad(edad):
+    for i in range(0,len(personas)):
+        edad_recuperada = personas[i]["edad"]
 
-        # Preguntar si id existe
-        if id_persona == id_recuperado:
+        if edad == edad_recuperada:
             print(f"ID: {personas[i]['id']}")
             print(f"Nombre: {personas[i]['nombre']}")
             print(f"Edad: {personas[i]['edad']}")
             print(f"Estatura: {personas[i]['estatura']}")
             print(f"Estado: {personas[i]['estado']}")
 
-            for t in personas[i]['telefonos']:
-                print(f"+56 {t}")
+            for p in personas[i]['telefono']:
+                print(f"+ 56 {p}")
 
-        i = i + 1
+def buscar_persona_por_id(id_persona):
+    persona_encontrada = obtener_personas_por_id(id_persona)
+
+    if persona_encontrada is None:
+        print("No se encontra la persona")
+    else:
+        print(f"Nombre: {persona_encontrada['nombre']}")
+        print(f"Edad: {persona_encontrada['edad']}")
+        print(f"Estatura: {persona_encontrada['estatura']}")
+        print(f"Estado: {persona_encontrada['estado']}")
+        
+        for p in persona_encontrada['telefono']:
+            print(f"+ 56 {p}")
+
+def obtener_personas_por_id(id_persona):
+    for p in personas:
+        if p["id"] == id_persona:
+            return p
+    return None
